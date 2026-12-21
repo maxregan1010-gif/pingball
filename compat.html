@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="color-scheme" content="dark">
+  <title>گیم بشا | نسخه سازگار پینگ بال</title>
+  <meta name="description" content="نسخه سازگار گیم بشا؛ بازی سه‌بعدی پینگ بال با امکان اجرا روی مرورگرهای دارای WebGL 1 یا WebGL 2.">
+  <meta name="keywords" content="گیم بشا, گیم پینگ پونگ بشا, حسین بشاورد, حسین بشا, پینگبال, پینگ بال, پینگبال بشا, پینگ بال بشا">
+  <meta name="author" content="حسین بشاورد">
+  <meta name="robots" content="noindex,follow">
+  <meta name="googlebot" content="noindex,follow">
+  <link rel="canonical" href="https://maxregan1010-gif.github.io/pingball-basha/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" sizes="any">
+  <link rel="icon" type="image/png" href="./favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="گیم بشا">
+  <meta property="og:title" content="گیم بشا | پینگ بال سه‌بعدی آنلاین">
+  <meta property="og:description" content="پینگ بال سه‌بعدی رایگان؛ با موس یا لمس بازی کن و با ربات مسابقه بده.">
+  <meta property="og:url" content="https://maxregan1010-gif.github.io/pingball-basha/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="گیم بشا | پینگ بال سه‌بعدی">
+  <meta name="twitter:description" content="یک مسابقه پینگ بال سریع و هیجان‌انگیز در مرورگر.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": "گیم بشا",
+    "alternateName": ["گیم پینگ پونگ بشا", "پینگبال", "پینگ بال", "پینگبال بشا", "پینگ بال بشا"],
+    "description": "بازی سه‌بعدی پینگ بال در مرورگر با کنترل موس و لمس و مسابقه با ربات.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires WebGL 1 support",
+    "gamePlatform": ["Web browser", "Desktop", "Android", "iOS"],
+    "genre": ["Sports", "Table tennis"],
+    "playMode": "SinglePlayer",
+    "inLanguage": "fa-IR",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "حسین بشاورد",
+      "alternateName": "حسین بشا"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IRR"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.159.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-shell" aria-label="گیم بشا، بازی پینگ بال سه‌بعدی">
+    <canvas id="game-canvas" aria-label="زمین و میز بازی پینگ بال"></canvas>
+
+    <div class="top-ui">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <h1>گیم بشا</h1>
+          <p>پینگ بال سه‌بعدی</p>
+        </div>
+      </div>
+
+      <section class="scoreboard" aria-label="نتیجه مسابقه">
+        <div class="score-side player-score-side">
+          <span class="score-caption">شما</span>
+          <strong id="player-score">۰</strong>
+        </div>
+        <div class="score-divider"><span>:</span><small id="rally-number">۰</small></div>
+        <div class="score-side bot-score-side">
+          <span class="score-caption">ربات</span>
+          <strong id="bot-score">۰</strong>
+        </div>
+      </section>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="sound-btn" type="button" aria-label="خاموش کردن صدا" title="صدا"><span class="sound-icon">♪</span></button>
+        <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="تمام صفحه" title="تمام صفحه"><span class="fullscreen-icon">⛶</span></button>
+      </div>
+    </div>
+
+    <div class="game-status" id="game-status" aria-live="polite">
+      <span class="status-dot"></span><span id="status-text">آماده‌ای؟</span>
+    </div>
+
+    <div class="bottom-ui">
+      <div class="control-hint desktop-hint">
+        <span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span>
+        <span>حرکت دسته</span><i></i><span class="keycap keycap-wide">کلیک</span><span>ضربه و پیچ</span>
+      </div>
+      <div class="control-hint mobile-hint">
+        <span>برای جابه‌جایی، صفحه را لمس و بکش</span>
+      </div>
+      <button id="hit-button" class="hit-button" type="button" aria-label="ضربه به توپ">
+        <span class="hit-orbit"></span><span class="hit-label">ضربه</span><span class="hit-sub">نگه‌دار و بکش</span>
+      </button>
+    </div>
+
+    <div class="portrait-tip" id="portrait-tip">برای دید بهتر، گوشی را افقی نگه دار</div>
+
+    <div class="loading-screen" id="loading-screen">
+      <div class="loader-logo"><span></span><span></span><span></span></div>
+      <strong>در حال آماده‌سازی زمین...</strong>
+      <div class="loading-track"><span id="loading-progress"></span></div>
+      <small id="loading-detail">بارگذاری مدل‌های سه‌بعدی</small>
+    </div>
+
+    <section class="modal-screen" id="start-modal" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-topline"><span class="live-dot"></span><span>مسابقه تک‌نفره</span><span class="modal-pill">۳D</span></div>
+        <div class="modal-racket-art" aria-hidden="true"><div class="art-ball"></div><div class="art-racket"></div></div>
+        <h2 id="modal-title">آماده‌ای بازی کنی؟</h2>
+        <p>با ربات مسابقه بده، زمان ضربه را تنظیم کن و با حرکت موس یا لمس به توپ پیچ بده.</p>
+        <div class="difficulty-row">
+          <label for="difficulty-select">سطح ربات</label>
+          <select id="difficulty-select">
+            <option value="easy">آسان</option>
+            <option value="normal" selected>متعادل</option>
+            <option value="hard">حرفه‌ای</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="start-button" type="button"><span>شروع مسابقه</span><b>←</b></button>
+        <div class="modal-footnote"><span>●</span> بدون نصب؛ مستقیم در مرورگر</div>
+      </div>
+    </section>
+
+    <section class="modal-screen hidden" id="pause-modal" aria-labelledby="pause-title">
+      <div class="modal-card compact-card">
+        <div class="modal-topline"><span class="live-dot"></span><span>بازی متوقف شد</span></div>
+        <h2 id="pause-title">مکث کوتاه</h2>
+        <p>هر وقت آماده بودی مسابقه را ادامه بده.</p>
+        <button class="primary-btn" id="resume-button" type="button"><span>ادامه بازی</span><b>←</b></button>
+        <button class="text-btn" id="restart-from-pause" type="button">شروع دوباره</button>
+      </div>
+    </section>
+
+    <section class="modal-screen hidden" id="result-modal" aria-labelledby="result-title">
+      <div class="modal-card compact-card">
+        <div class="result-medal" id="result-medal">★</div>
+        <div class="modal-topline"><span class="live-dot"></span><span>پایان مسابقه</span></div>
+        <h2 id="result-title">پیروزی!</h2>
+        <p id="result-copy">یک بازی عالی بود.</p>
+        <div class="result-score"><strong id="final-player-score">۰</strong><span>:</span><strong id="final-bot-score">۰</strong></div>
+        <button class="primary-btn" id="play-again-button" type="button"><span>بازی دوباره</span><b>↻</b></button>
+      </div>
+    </section>
+
+    <button class="pause-button" id="pause-button" type="button" aria-label="توقف بازی" title="توقف بازی">Ⅱ</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    (() => {
+      let webgl1 = false;
+      try {
+        const probe = document.createElement('canvas');
+        const context = probe.getContext('webgl') || probe.getContext('experimental-webgl');
+        webgl1 = !!context;
+        if (context) {
+          const lose = context.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+        }
+      } catch (_) {}
+
+      if (!webgl1) {
+        const loading = document.getElementById('loading-screen');
+        loading.querySelector('strong').textContent = 'این دستگاه از WebGL پشتیبانی نمی‌کند';
+        loading.querySelector('small').textContent = 'برای اجرای نسخه سه‌بعدی، مرورگر یا دستگاه دیگری را امتحان کن.';
+        loading.querySelector('.loading-track').hidden = true;
+        loading.querySelector('.loader-logo').hidden = true;
+        return;
+      }
+
+      const game = document.createElement('script');
+      game.type = 'module';
+      game.src = './src/game.js';
+      game.onerror = () => {
+        const loading = document.getElementById('loading-screen');
+        loading.querySelector('strong').textContent = 'بارگذاری بازی ناموفق بود';
+        loading.querySelector('small').textContent = 'اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.';
+        loading.querySelector('.loading-track').hidden = true;
+      };
+      document.body.appendChild(game);
+    })();
+  </script>
+</body>
+</html>

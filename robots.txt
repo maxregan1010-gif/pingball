@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maxregan1010-gif.github.io/pingball-basha/sitemap.xml
